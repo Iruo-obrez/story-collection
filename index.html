@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ことだましの物語集</title>
+    <!-- Google Fonts for Japanese (Noto Sans JP), English (Poppins), and Persian (Noto Sans Arabic) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Poppins:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Noto Sans JP', sans-serif; /* Default for Japanese content */
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0; /* Light grey background */
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #fff;
+            padding: 20px 0;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+        }
+
+        .site-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+            text-decoration: none;
+            margin-bottom: 10px; /* Space for wrapping */
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+            margin-bottom: 10px; /* Space for wrapping */
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #007bff; /* A blue hover color, common for links */
+        }
+
+        /* Main Layout - Flexbox for content and sidebar */
+        .main-wrapper {
+            display: flex;
+            flex-wrap: wrap; /* Allows columns to stack on smaller screens */
+            padding: 20px 0;
+            flex-grow: 1; /* Allows main content to push footer down */
+        }
+
+        .main-content {
+            flex: 3; /* Takes 3 parts of the available space */
+            min-width: 600px; /* Minimum width for content before wrapping */
+            padding-right: 20px;
+        }
+
+        .sidebar {
+            flex: 1; /* Takes 1 part of the available space */
+            min-width: 280px; /* Minimum width for sidebar before wrapping */
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-left: 20px;
+        }
+
+        /* Article Styling */
+        .post-article {
+            background-color: #fff;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .post-article h2 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .post-meta {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .post-excerpt {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            display: inline-block;
+            background-color: #007bff;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 15px;
+            transition: background-color 0.3s ease;
+        }
+
+        .read-more:hover {
+            background-color: #0056b3;
+        }
+
+        /* Sidebar Styling */
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .sidebar-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar-section ul li a {
+            text-decoration: none;
+            color: #555;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .sidebar-section ul li a:hover {
+            color: #007bff;
+        }
+
+        .sidebar-section p {
+            font-size: 15px;
+            color: #555;
+        }
+
+        /* Image Styling */
+        .post-article img,
+        .sidebar-about img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: auto; /* Pushes footer to the bottom */
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        /* Language Specific Classes (for potential Persian content) */
+        .rtl-text {
+            direction: rtl;
+            text-align: right;
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .main-content {
+                min-width: unset; /* Remove min-width to allow shrinking */
+                padding-right: 0;
+                flex: 1 1 100%; /* Take full width */
+            }
+            .sidebar {
+                min-width: unset; /* Remove min-width to allow shrinking */
+                margin-left: 0;
+                margin-top: 20px;
+                flex: 1 1 100%; /* Take full width */
+            }
+            .header-content {
+                justify-content: center;
+                text-align: center;
+            }
+            nav ul {
+                justify-content: center;
+                margin-top: 15px;
+            }
+            nav ul li {
+                margin: 0 10px 5px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .site-title {
+                font-size: 28px;
+            }
+            .post-article h2 {
+                font-size: 24px;
+            }
+            .sidebar-section h3 {
+                font-size: 18px;
+            }
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="#" class="site-title">ことだましの物語集</a>
+            <nav>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Animparadise</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container main-wrapper">
+        <main class="main-content">
+            <!-- Sample Blog Post 1 -->
+            <article class="post-article">
+                <h2>夏休みと新しい発見</h2>
+                <div class="post-meta">
+                    <time datetime="2023-03-28">2023年3月28日</time>
+                </div>
+                <p class="post-excerpt">
+                    今年の夏休みは、いつもと違う場所へ旅に出ました。そこで見つけたのは、予期せぬ小さな発見と、心温まる出会いでした。日常の中に隠された美しさを再認識する旅となったのです。
+                </p>
+                <a href="#" class="read-more">続きを読む</a>
+            </article>
+
+            <!-- Sample Blog Post 2 -->
+            <article class="post-article">
+                <h2>古き良き日本の風景</h2>
+                <div class="post-meta">
+                    <time datetime="2023-03-25">2023年3月25日</time>
+                </div>
+                <img src="2.png" alt="Japanese Landscape">
+                <p class="post-excerpt">
+                    日本の田舎を訪れると、時が止まったかのような古き良き風景が広がっています。茅葺き屋根の家々、静かに流れる小川、そして夕焼けに染まる棚田。そんな風景の中に身を置くと、心が洗われるようです。
+                </p>
+                <a href="#" class="read-more">続きを読む</a>
+            </article>
+
+            <!-- Sample Blog Post 3 (with English content) -->
+            <article class="post-article">
+                <h2>A Glimpse into Japanese Culture</h2>
+                <div class="post-meta">
+                    <time datetime="2023-03-20">March 20, 2023</time>
+                </div>
+                <p class="post-excerpt" style="font-family: 'Poppins', sans-serif;">
+                    Exploring the intricate layers of Japanese culture has always been a fascinating journey. From traditional arts to modern innovations, there's always something new to discover and appreciate. This post delves into some of my recent observations.
+                </p>
+                <a href="#" class="read-more">Read More</a>
+            </article>
+
+            <!-- Sample Blog Post 4 (with placeholder for Persian content) -->
+            <article class="post-article">
+                <h2>داستان‌های ناگفته (Untold Stories)</h2>
+                <div class="post-meta">
+                    <time datetime="2023-03-15">2023年3月15日</time>
+                </div>
+                <p class="post-excerpt rtl-text">
+                    در این پست، به بررسی داستان‌هایی می‌پردازیم که کمتر شنیده شده‌اند اما حاوی پیام‌های عمیقی هستند. این داستان‌ها از فرهنگ‌های مختلف الهام گرفته شده‌اند و می‌توانند دیدگاه‌های جدیدی را به ما ارائه دهند.
+                    <br>
+                    (In this post, we explore stories that are rarely heard but contain profound messages. These stories are inspired by different cultures and can offer us new perspectives.)
+                </p>
+                <a href="#" class="read-more">続きを読む</a>
+            </article>
+
+        </main>
+
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>About</h3>
+                <img src="about.jpg" alt="About Me">
+                <p>
+                    このブログは、日々の出来事や心に響いた物語を綴っています。言葉の力で、皆さんの心に温かい光を届けられたら幸いです。
+                    <br>
+                    (This blog chronicles daily events and stories that resonate with my heart. I hope to deliver a warm light to your hearts through the power of words.)
+                </p>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Links</h3>
+                <ul>
+                    <li><a href="#">My Portfolio</a></li>
+                    <li><a href="#">Favorite Blogs</a></li>
+                    <li><a href="#">Recommended Books</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Recent Comments</h3>
+                <ul>
+                    <li><a href="#">素晴らしい記事でした！</a></li>
+                    <li><a href="#">感動しました。</a></li>
+                    <li><a href="#">また読みに来ます。</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Archives</h3>
+                <ul>
+                    <li><a href="#">2023年3月 (5)</a></li>
+                    <li><a href="#">2023年2月 (8)</a></li>
+                    <li><a href="#">2023年1月 (6)</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 ことだましの物語集. All rights reserved.</p>
+            <p>By Obregoro Iruo-oghene (Obrez) </p>
+        </div>
+    </footer>
+</body>
+</html>
